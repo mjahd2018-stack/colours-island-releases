@@ -10,7 +10,7 @@ function marks(){[...ch.children].forEach((b,i)=>b.setAttribute('aria-pressed',d
 function say(i){const v=VALS[s][i],b=document.createElement('b'),p=document.createElement('p');b.textContent=v[0]+'، في مهمة «'+v[1]+'»';p.textContent=v[2];tell.replaceChildren(b,p);if(done[s].size==7){const e=document.createElement('p');e.textContent='عادت كل الألوان إلى المكان.';tell.append(e)}}
 function idle(){const p=document.createElement('p');p.textContent=done[s].size==7?'سبع مهمات في كل مرحلة، ولكل مهمة قيمة. اضغط أي قيمة لتقرأ درسها.':'المكان رمادي الآن. اضغط قيمة ليعود جزء من لونه.';tell.replaceChildren(p)}
 function stage(n){if(n==s&&next==null)return;intro=false;next=n;if(!been[n]){been[n]=1;for(let k=0;k<7;k++)done[n].add(k)}sb.forEach((b,i)=>b.setAttribute('aria-pressed',i==n));world.dataset.s=n;const o=s;s=n;chips();idle();s=o;if(!eng||calm)swap();wake()}
-function swap(){s=next;next=null;yaw=YAW[s]-(calm?0:.9);ty=YAW[s];pit=PIT[s];g.fill(0);rad[s]=calm?RAD[done[s].size]:0;if(calm)yaw=YAW[s]}
+function swap(){s=next;next=null;if(!eng)$('#view img').src='generated/'+['hero','city','oasis'][s]+'.png';yaw=YAW[s]-(calm?0:.9);ty=YAW[s];pit=PIT[s];g.fill(0);rad[s]=calm?RAD[done[s].size]:0;if(calm)yaw=YAW[s]}
 sb.forEach((b,i)=>b.onclick=()=>stage(i));
 $('#storm').onclick=()=>{intro=false;done[s].clear();marks();idle();wake()};
 for(let k=0;k<7;k++)done[0].add(k);chips();idle();
