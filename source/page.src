@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جزيرة الألوان: لعبة عربية يتعلم فيها طفلك القيم</title>
+<meta name="description" content="لعبة ثلاثية الأبعاد مجانية لأندرويد، للأطفال من 5 إلى 12 سنة. 21 مهمة في كل منها قيمة، وتُلعب دون إنترنت ودون إعلانات.">
+<meta property="og:title" content="جزيرة الألوان"><meta property="og:description" content="لعبة عربية مجانية يتعلم فيها طفلك القيم وهو يلعب."><meta property="og:type" content="website"><meta property="og:image" content="https://mjahd2018-stack.github.io/colours-island-releases/media/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="generated/fav.png"><meta name="theme-color" content="#a9def0">
+<link rel="preload" href="baloo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Baloo;src:url(baloo-ar.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Baloo;src:url(baloo-la.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#0f2f3a;--deep:#0b222c;--sun:#ffb23e;--snow:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.14rem/1.75 Baloo,Tahoma,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}canvas,img,video{display:block}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+h1,h2{font-weight:800;line-height:1.2;text-wrap:balance}h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:8px 38px;border-radius:40px;background:var(--sun);color:var(--deep);font-size:1.38rem;font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:4px solid #0f6fd1;outline-offset:3px;border-radius:10px}.btn:focus-visible{border-radius:40px}
+
+/* العالم: مجسم ثابت، والنص يمر بجواره */
+#world{--sky:#a9def0;--low:#dff4f7;--on:#0f2f3a;color:var(--on);background:linear-gradient(var(--sky),var(--low));transition:color .6s;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
+#world[data-s="1"]{--sky:#141d44;--low:#33407a;--on:#f3f5ff}#world[data-s="2"]{--sky:#ffcf8a;--low:#ffe9c4;--on:#3d2312}
+#view{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1}
+#view canvas,#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#view canvas{cursor:grab;touch-action:pan-y;outline-offset:-6px}#view canvas:active{cursor:grabbing}
+#view img{filter:grayscale(1) brightness(.8);transition:opacity .4s}.live #view img{opacity:0;pointer-events:none}.dead #view img{filter:none}.dead #view canvas{display:none}
+#hint{position:absolute;inset:auto 0 22px;text-align:center;font-size:1rem;pointer-events:none;transition:opacity .5s}.dead #hint,.moved #hint{opacity:0}
+#say{grid-column:1;grid-row:1;position:relative;padding-inline-start:max(24px,calc((100vw - 1240px)/2))}
+.scr{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 0}
+h1{font-size:clamp(3.6rem,7.2vw,6.6rem);line-height:1.04}
+.lead{font-size:clamp(1.16rem,1.6vw,1.42rem);line-height:1.65;max-width:27em;margin:.7em 0 1.3em}
+.meta{margin-top:.8em;font-size:1.02rem}
+#ios{display:none;margin-top:1em;padding:.7em 1.1em;border-radius:16px;background:#ffffff66;color:var(--ink);max-width:32em}
+#st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:24px 0 20px}
+#st button{border-radius:22px;padding:4px 6px 12px;line-height:1.3;font-weight:700;border:3px solid transparent;transition:background .2s}
+#st img{width:100%;height:auto;max-width:132px;aspect-ratio:1;margin:auto}#st button:hover{background:#ffffff33}#st [aria-pressed=true]{border-color:var(--sun);background:#ffffff40}
+#ch{display:flex;flex-wrap:wrap;gap:10px}#ch button{min-height:48px;padding:6px 20px;border-radius:26px;background:#ffffff4d;font-weight:700;line-height:1.3;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--on) 28%,transparent);transition:background .25s,color .25s}
+#ch [aria-pressed=true]{background:var(--c);color:#10222a;box-shadow:none}
+#tell{min-height:8.4em;margin-top:20px;max-width:30em}#tell b{display:block;font-size:1.4rem;font-weight:800;line-height:1.5}
+#storm{min-height:48px;text-decoration:underline;text-underline-offset:6px;font-weight:700}
+
+section{padding:clamp(68px,9vw,124px) 0}
+#play{background:var(--deep);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.v{border-radius:26px;overflow:hidden;background:#163c4a;aspect-ratio:9/16;width:100%;max-width:320px;display:grid;place-items:center}.v video{width:100%;height:100%;object-fit:cover}.v a{padding:20px;text-align:center;font-weight:700}
+.facts{list-style:none;padding:0;margin-top:30px;display:grid;gap:24px}.facts li{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;line-height:1.6}
+.facts b{font-size:3.1rem;font-weight:800;line-height:1;color:var(--sun);white-space:nowrap}
+
+#ask{background:#1f8f52;color:#fff}#ask .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center}
+#ask p{margin-top:14px;max-width:30em}.q{background:#fff;color:var(--ink);border-radius:30px;padding:30px}.q>b{display:block;font-size:1.45rem;font-weight:800;line-height:1.5;margin-bottom:16px}
+.q button{display:block;width:100%;text-align:start;padding:14px 22px;min-height:58px;border-radius:20px;background:#e6f1f3;font-weight:700;line-height:1.45;margin-top:10px;transition:background .2s}.q button:hover{background:#d5e8ec}.q .y{background:#1f8f52!important;color:#fff}.q .n{background:#ffe0d6!important}.q output{display:block;min-height:3.4em;margin-top:16px;font-weight:600}
+
+#install{background:var(--sun)}#install .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,80px);align-items:start}
+#ph{position:sticky;top:max(20px,calc(50svh - 330px));height:min(660px,86svh);display:grid;grid-template:100%/100%;overflow:clip;grid-column:2;grid-row:1}#ph canvas,#ph img{width:100%;height:100%;object-fit:contain;grid-area:1/1}#ph canvas{transition:transform 1s cubic-bezier(.5,0,.2,1)}#ph.land canvas{transform:rotate(-90deg) scale(.86)}.live2 #ph img{display:none}.dead2 #ph canvas{display:none}
+#install .g>div:last-child{grid-column:1;grid-row:1}.steps{list-style:none;padding:0;margin-top:26px;display:grid;gap:8px}.steps button{display:grid;grid-template-columns:58px 1fr;gap:18px;line-height:1.6;text-align:start;width:100%;padding:14px;border-radius:26px;transition:background .3s}
+.steps i{font-style:normal;width:58px;height:58px;border-radius:50%;background:var(--deep);color:#fff;font-size:1.7rem;font-weight:800;display:grid;place-items:center;line-height:1}.steps b{display:block;font-size:1.35rem;font-weight:800;line-height:1.4}
+.steps [aria-current=step]{background:#ffffff70}
+#iv{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}#iv a{font-weight:700;min-height:48px;display:inline-flex;align-items:center}#iv .v{max-width:270px}
+.note{margin-top:18px;max-width:36em}
+details{border-bottom:2px solid #0f2f3a1f;padding:.4em 0}summary{cursor:pointer;font-size:1.3rem;font-weight:700;padding:.5em 0;min-height:48px}details p{padding:0 0 1em;max-width:44em}
+#last{background:#a9def0;text-align:center}#last p{margin:.5em auto 1.4em;max-width:30em}footer{padding:26px 24px;text-align:center;font-size:1rem;background:#a9def0}
+@media(max-width:860px){
+ #world{display:block}#world{background:var(--sky)}#view{height:44svh;z-index:2;background:var(--sky)}#view::after{content:"";position:absolute;inset:100% 0 auto;height:22px;background:linear-gradient(var(--sky),transparent);opacity:0}.down #view::after{opacity:1}#hint{bottom:0}.down #hint{opacity:0}
+ #say{padding:0 22px}.scr{justify-content:flex-start;min-height:0;padding:6px 0 40px}#v2{min-height:calc(100svh - 44svh);padding-top:26px}
+ h1{margin-top:12px}.lead{margin:.4em 0 .9em}.btn{width:100%;max-width:440px}#st{margin:14px 0}#st img{max-width:84px}#tell{min-height:7em}
+ .two,#ask .w,#install .g{grid-template-columns:minmax(0,1fr)}.v{margin:auto;max-width:290px}.facts li{grid-template-columns:118px 1fr;gap:16px}.facts b{font-size:2.5rem}
+ #install .g>div:last-child{grid-column:1;grid-row:auto}#ph{grid-column:1;top:0;height:40svh;z-index:1;background:var(--sun)}.steps button{padding:12px}.q{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<main><div id="world" data-s="0">
+<div id="view"><img src="generated/hero.png" alt="جزيرة طافية فيها قرية وجبل ثلجي ومنارة"><canvas id="c" tabindex="0" role="img" aria-label="مجسم ثلاثي الأبعاد للمرحلة. الأسهم للدوران، والمسافة للمرحلة التالية، وEsc للزاوية الأولى"></canvas><p id="hint">اسحب لتدوير الجزيرة</p></div>
+<div id="say"><header class="scr"><h1>جزيرة الألوان</h1>
+<p class="lead">ضربت العاصفة الجزيرة فصارت رمادية، وكل عمل طيب يعيد إليها لونًا. لعبة عربية ثلاثية الأبعاد يتعلم فيها طفلك القيم وهو يلعب.</p>
+<a class="btn" href="@APK">نزّل اللعبة لأندرويد</a>
+<p class="meta">مجانية · الإصدار @VER · @SIZE ميجابايت · <a href="#install">كيف أثبّتها؟</a></p>
+<p id="ios">يبدو أنك على آيفون. اللعبة متاحة لجوالات أندرويد فقط، ويمكنك إرسال الصفحة إلى جوال أندرويد.</p></header>
+<div class="scr" id="v2"><h2>أعِد الألوان بنفسك</h2>
+<div id="st" role="group" aria-label="مراحل اللعبة"><button aria-pressed="true"><img src="generated/island.png" alt="" width="420" height="420">جزيرة الألوان</button><button aria-pressed="false"><img src="generated/city.png" alt="" width="420" height="420">مدينة النور</button><button aria-pressed="false"><img src="generated/oasis.png" alt="" width="420" height="420">واحة الصحراء</button></div>
+<div id="ch" role="group" aria-label="قيم المرحلة"></div><div id="tell" aria-live="polite"></div><button id="storm">أطلق العاصفة من جديد</button></div></div></div>
+
+<section id="play"><div class="w two"><div class="v"><a href="media/promo.mp4" data-t="@PT">شاهد مقطعًا من اللعبة</a></div>
+<div><h2>هكذا تبدو اللعبة نفسها</h2><ul class="facts">
+<li><b>5 – 12</b><span>سنة، بمستويين: مغامر صغير وبطل. ومن لا يقرأ بعد يسمع التعليمات والحوارات بصوت واضح.</span></li>
+<li><b>21</b><span>مهمة في ثلاث مراحل: جمع وبناء وألغاز وسباق جمال وطيران بالشراع.</span></li>
+<li><b>0</b><span>إعلانات. وتُلعب دون إنترنت، فلا تتصل اللعبة إلا لتفحص صدور تحديث جديد.</span></li></ul></div></div></section>
+
+<section id="ask"><div class="w"><div><h2>ثم سؤال من حياته</h2><p>بعد كل مهمة يسمع الطفل درسًا قصيرًا ونصيحة، ثم يختار ماذا يفعل في موقف قد يعيشه في البيت أو المدرسة. جرّب سؤال مهمة البرتقال.</p></div>
+<div class="q"><b>وجدت في المدرسة قلمًا جميلًا ليس لك. ماذا تفعل؟</b><button>آخذه لأن أحدًا لم يرني</button><button data-y>أسلّمه للمعلم ليعيده إلى صاحبه</button><button>أتركه ولا أخبر أحدًا</button><output></output></div></div></section>
+
+<section id="install"><div class="w g"><div id="ph" aria-hidden="true"><img src="generated/phone.png" alt="" loading="lazy"><canvas id="p"></canvas></div><div><h2>التثبيت في ست خطوات</h2><ol class="steps">
+<li><button><i>1</i><span><b>اضغط زر التنزيل</b>من متصفح جوال أندرويد.</span></button></li>
+<li><button><i>2</i><span><b>وافق على التنزيل</b>قد يحذرك المتصفح من نوع الملف. اختر «تنزيل على أي حال».</span></button></li>
+<li><button><i>3</i><span><b>افتح الملف بعد اكتماله</b>من الإشعار، أو من «التنزيلات».</span></button></li>
+<li><button><i>4</i><span><b>اسمح بالتثبيت أول مرة</b>اضغط «الإعدادات»، وفعّل «السماح من هذا المصدر»، ثم ارجع.</span></button></li>
+<li><button><i>5</i><span><b>اضغط «تثبيت»</b>وإن عرض Play Protect فحص التطبيق فوافق على الفحص.</span></button></li>
+<li><button><i>6</i><span><b>افتح اللعبة</b>وأدِر الجوال بالعرض.</span></button></li></ol>
+<div id="iv"><a href="media/install.mp4" data-t="1">شاهد شرح التثبيت بالفيديو (@IV ثانية)</a></div>
+<p class="note">تختلف الكلمات قليلًا من جوال إلى آخر. وبعد التثبيت أوقف «السماح من هذا المصدر» للمتصفح لحماية جوالك.</p></div></div></section>
+
+<section><div class="w"><h2 style="margin-bottom:.5em">أسئلة الأهل</h2>
+<details><summary>كيف تصلني التحديثات؟</summary><p>تفحص اللعبة مرة في اليوم إن كان لها إصدار جديد. وعند صدوره يصلك إشعار، ثم تضغط «تحديث الآن» فتنزّله اللعبة وتثبّته بعد موافقتك. يبقى تقدّم طفلك محفوظًا.</p></details>
+<details><summary>ما الأذونات التي تطلبها؟</summary><p>إذن الإشعارات، ولا نستخدمه إلا للتنبيه إلى تحديث جديد. وعند أول تحديث يُطلب منك السماح للعبة بتثبيت إصدارها الجديد. لا تصل اللعبة إلى الصور أو جهات الاتصال أو الموقع، ولا ترسل بيانات عن طفلك.</p></details>
+<details><summary>لماذا يظهر تحذير عند التنزيل؟</summary><p>يعرض أندرويد هذا التحذير لكل تطبيق يأتي من خارج متجر Google Play، ولعبتنا ليست في المتجر حاليًا. نزّلها من هذه الصفحة وحدها، وأبقِ Play Protect مفعّلًا.</p></details>
+<details><summary>جوالي يرفض تثبيت التطبيق، ماذا أفعل؟</summary><p>تبدأ Google من يناير 2027 تطبيق نظام توثيق المطورين تدريجيًا على مستوى العالم. إن وصل إلى جوالك فقد يطلب تفعيل خيار خاص للتطبيقات غير الموثقة والانتظار 24 ساعة. <a href="https://support.google.com/android/answer/17588095?hl=ar">شرح Google لهذه الخطوات</a>.</p></details>
+<details><summary>هل تعمل على آيفون؟</summary><p>لا، هي لأجهزة أندرويد 7 فما فوق.</p></details></div></section></main>
+
+<section id="last"><div class="w"><h2>الجزيرة تنتظر بطلها</h2><p>نزّلها الآن، والعبا أول مهمة معًا.</p><a class="btn" href="@APK">نزّل اللعبة لأندرويد</a></div></section>
+<footer>المجسمات في هذه الصفحة مصغّرات مبنية بالبرمجة، وشكل اللعبة الفعلي في المقطع. <a href="https://github.com/mjahd2018-stack/colours-island-releases">كل الإصدارات</a></footer>
+<script src="generated/scene.js" defer></script><script src="engine/viewer.js" defer></script><script src="site.js" defer></script></body></html>
