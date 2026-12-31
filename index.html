@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جزيرة الألوان: لعبة عربية يتعلم فيها طفلك القيم</title>
+<meta name="description" content="لعبة ثلاثية الأبعاد مجانية لأندرويد، للأطفال من 5 إلى 12 سنة. 21 مهمة في كل منها قيمة، دون إنترنت ودون إعلانات.">
+<meta property="og:title" content="جزيرة الألوان"><meta property="og:description" content="لعبة عربية مجانية يتعلم فيها طفلك القيم وهو يلعب. دون إنترنت ودون إعلانات."><meta property="og:type" content="website"><meta property="og:image" content="https://mjahd2018-stack.github.io/colours-island-releases/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fav.png"><meta name="theme-color" content="#12343b">
+<style>
+@font-face{font-family:Baloo;src:url(baloo-ar.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Baloo;src:url(baloo-la.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--teal:#12343b;--deep:#0d2630;--sun:#ffb23e;--leaf:#1f8f52;--clay:#d9472a;--sand:#f3e8cf;--paper:#fdf6e6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.12rem/1.75 Baloo,Tahoma,sans-serif;color:var(--teal);background:var(--sand);overflow-x:hidden}
+a{color:inherit}img,video{display:block;max-width:100%}
+.w{max-width:1120px;margin:auto;padding:0 22px}
+h1,h2{font-weight:800;line-height:1.2;text-wrap:balance}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:8px 38px;border-radius:40px;background:var(--sun);color:var(--deep);font-size:1.4rem;font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:4px;border-radius:8px}.btn:focus-visible{outline-color:var(--paper);border-radius:40px}
+/* البداية: رمادية ثم تعود الألوان */
+#top{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;color:var(--paper);background:var(--deep);overflow:hidden}
+#top .b{position:absolute;inset:0;background:url(hero.jpg) 50% 62%/cover}
+#top .g{filter:grayscale(1) brightness(.62) contrast(1.1)}
+#top .c{clip-path:circle(150% at 50% 62%);animation:grow 2.6s .5s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes grow{from{clip-path:circle(0 at 50% 62%)}}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d263000 30%,#0d2630d9 78%,#0d2630)}
+#top .w{position:relative;z-index:1;width:100%;padding-top:46svh;padding-bottom:54px}
+h1{font-size:clamp(3.4rem,13vw,7.4rem);line-height:1.02}
+.lead{font-size:clamp(1.2rem,3.2vw,1.6rem);line-height:1.6;max-width:31em;margin:.5em 0 1.1em}
+.meta{margin-top:.8em;font-size:1.02rem;opacity:.9}
+#ios{display:none;margin-top:1em;padding:.7em 1.1em;border-radius:16px;background:#fdf6e624;max-width:34em}
+section{padding:clamp(64px,10vw,120px) 0}
+.two{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
+.v{border-radius:26px;overflow:hidden;background:var(--deep);aspect-ratio:9/16;width:100%;max-width:330px}.v video{width:100%;height:100%;object-fit:cover}
+.facts{list-style:none;padding:0;display:grid;gap:26px}.facts li{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;line-height:1.55}
+.facts b{font-size:3.1rem;font-weight:800;line-height:1;color:var(--clay);white-space:nowrap}
+#in{background:var(--teal);color:var(--paper)}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(22px,calc((100vw - 1076px)/2)) 18px;scrollbar-color:#ffffff55 transparent}
+.shots figure{flex:0 0 min(74vw,340px);scroll-snap-align:center}.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px}
+.shots figcaption{padding:.7em .3em 0;line-height:1.5}.shots figcaption b{display:block;font-size:1.5rem;font-weight:800;color:var(--sun)}
+.after{margin-top:56px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}.after img{border-radius:22px;border:10px solid #071318}
+#install{background:var(--sun)}#install .two{align-items:start}
+.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:20px}.steps li{counter-increment:s;display:grid;grid-template-columns:58px 1fr;gap:18px;line-height:1.6}
+.steps li::before{content:counter(s);width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--paper);font-size:1.7rem;font-weight:800;display:grid;place-items:center;line-height:1}
+.steps b{display:block;font-size:1.35rem;font-weight:800;line-height:1.4}
+.note{margin-top:26px;font-size:1.02rem}
+details{border-bottom:2px solid #12343b22;padding:.4em 0}summary{cursor:pointer;font-size:1.3rem;font-weight:700;padding:.5em 0;min-height:48px}details p{padding:0 0 1em;max-width:44em}
+#last{background:var(--deep);color:var(--paper);text-align:center}#last p{margin:0 auto 1.4em;max-width:30em}
+@media(max-width:760px){.two,.after{grid-template-columns:minmax(0,1fr)}.v{margin:auto;max-width:290px}.facts li{grid-template-columns:118px 1fr;gap:16px}.facts b{font-size:2.5rem}.btn{width:100%;max-width:420px}#top .w{padding-top:52svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header id="top"><div class="b g"></div><div class="b c"></div><div class="w">
+<h1>جزيرة الألوان</h1>
+<p class="lead">ضربت العاصفة الجزيرة فصارت رمادية، وكل عمل طيب يعيد إليها لونًا. لعبة عربية ثلاثية الأبعاد يتعلم فيها طفلك القيم وهو يلعب.</p>
+<a class="btn dl" href="https://github.com/mjahd2018-stack/colours-island-releases/raw/main/colours-island.apk">نزّل اللعبة لأندرويد</a>
+<p class="meta">مجانية · الإصدار 1.3 · 10.8 ميجابايت · <a href="#install">كيف أثبّتها؟</a></p>
+<p id="ios">يبدو أنك على آيفون. اللعبة متاحة لجوالات أندرويد فقط، ويمكنك إرسال الصفحة إلى جوال أندرويد.</p></div></header>
+
+<main><section><div class="w two"><div class="v"><video src="promo.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="فيديو تعريفي باللعبة"></video></div>
+<div><h2>لعب ممتع، وأثر يبقى</h2><ul class="facts">
+<li><b>5 – 12</b><span>سنة، بمستويين: مغامر صغير وبطل. ومن لا يقرأ بعد يسمع التعليمات والحوارات بصوت واضح.</span></li>
+<li><b>21</b><span>مهمة في ثلاث مراحل: جزيرة الألوان، ومدينة النور، وواحة الصحراء.</span></li>
+<li><b>0</b><span>إعلانات. ولا تحتاج إلى إنترنت بعد التثبيت، ولا تطلب أي إذن من الجوال.</span></li></ul></div></div></section>
+
+<section id="in"><div class="w"><h2>في كل مهمة قيمة</h2></div><div class="shots" tabindex="0" aria-label="صور من اللعبة">
+<figure><img src="s6.jpg" alt="العم سالم يتحدث مع البطل في القرية" loading="lazy"><figcaption><b>الأمانة</b>اجمع برتقال العم سالم وأعده إليه.</figcaption></figure>
+<figure><img src="s4.jpg" alt="جارة تساعد في بناء الجسر" loading="lazy"><figcaption><b>التعاون</b>ادعُ أهل القرية وابنوا الجسر معًا.</figcaption></figure>
+<figure><img src="s1.jpg" alt="الطيران بالشراع عبر الحلقات فوق الجزيرة" loading="lazy"><figcaption><b>الصبر</b>اصعد الجبل ثم طِر بالشراع.</figcaption></figure>
+<figure><img src="s2.jpg" alt="مدينة النور مضاءة ليلًا" loading="lazy"><figcaption><b>حب الخير للناس</b>أعد النور إلى كل بيوت المدينة.</figcaption></figure>
+<figure><img src="s3.jpg" alt="سباق الجمال في الصحراء" loading="lazy"><figcaption><b>العدل وعدم الغش</b>فُز بسباق الجمال دون غش.</figcaption></figure>
+<figure><img src="s5.jpg" alt="واحة الصحراء بين النخيل" loading="lazy"><figcaption><b>الشكر</b>أعد الماء والحياة إلى الواحة.</figcaption></figure></div>
+<div class="w after"><img src="ui.jpg" alt="سؤال بعد المهمة وإجابته الصحيحة" loading="lazy"><div><h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">ثم سؤال من حياته</h2><p>بعد كل مهمة يسمع الطفل درسًا قصيرًا ونصيحة، ثم يختار ماذا يفعل في موقف قد يعيشه في البيت أو المدرسة.</p></div></div></section>
+
+<section id="install"><div class="w two"><div class="v"><video src="install.mp4" poster="install.jpg" controls playsinline preload="none" aria-label="فيديو شرح التثبيت"></video></div>
+<div><h2>التثبيت في ست خطوات</h2><ol class="steps">
+<li><div><b>اضغط زر التنزيل</b>من متصفح جوال أندرويد.</div></li>
+<li><div><b>وافق على التنزيل</b>قد يحذرك المتصفح من نوع الملف. اختر «تنزيل على أي حال».</div></li>
+<li><div><b>افتح الملف بعد اكتماله</b>من الإشعار، أو من «التنزيلات».</div></li>
+<li><div><b>اسمح بالتثبيت أول مرة</b>اضغط «الإعدادات»، وفعّل «السماح من هذا المصدر»، ثم ارجع.</div></li>
+<li><div><b>اضغط «تثبيت»</b>وإن عرض Play Protect فحص التطبيق فوافق على الفحص.</div></li>
+<li><div><b>افتح اللعبة</b>وأدِر الجوال بالعرض.</div></li></ol>
+<p class="note">تختلف الكلمات قليلًا من جوال إلى آخر. وبعد التثبيت أوقف «السماح من هذا المصدر» لحماية جوالك.</p></div></div></section>
+
+<section><div class="w"><h2>أسئلة الأهل</h2>
+<details><summary>لماذا يظهر تحذير عند التنزيل؟</summary><p>يعرض أندرويد هذا التحذير لكل تطبيق يأتي من خارج متجر Google Play، ولعبتنا ليست في المتجر حاليًا. نزّلها من هذه الصفحة وحدها، وأبقِ Play Protect مفعّلًا.</p></details>
+<details><summary>جوالي يرفض تثبيت التطبيق، ماذا أفعل؟</summary><p>تبدأ Google من يناير 2027 تطبيق نظام توثيق المطورين تدريجيًا على مستوى العالم. إن وصل إلى جوالك فقد يطلب تفعيل خيار خاص للتطبيقات غير الموثقة والانتظار 24 ساعة. <a href="https://support.google.com/android/answer/17588095?hl=ar">شرح Google لهذه الخطوات</a>.</p></details>
+<details><summary>هل تعمل على آيفون؟</summary><p>لا، هي لأجهزة أندرويد 7 فما فوق.</p></details>
+<details><summary>كيف أحدّثها عند صدور إصدار جديد؟</summary><p>نزّل الإصدار الجديد من هنا وثبّته فوق القديم، دون حذف اللعبة، ليبقى تقدّم طفلك محفوظًا.</p></details></div></section></main>
+
+<section id="last"><div class="w"><h2>الجزيرة تنتظر بطلها</h2><p>نزّلها الآن، والعبا أول مهمة معًا.</p><a class="btn dl" href="https://github.com/mjahd2018-stack/colours-island-releases/raw/main/colours-island.apk">نزّل اللعبة لأندرويد</a></div></section>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('ios').style.display='block';
+const vs=[...document.querySelectorAll('video')];vs.forEach(v=>v.onplay=()=>vs.forEach(o=>o!=v&&o.pause()))</script></body></html>
